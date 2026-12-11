@@ -72,3 +72,10 @@ button {
 	border-radius: 6px;
 	color: #475569;
 }
+
+.error-message {
+	padding: 16px;
+	border: 1px solid #f87171;
+	border-radius: 6px;
+	color: #dc2626;
+}

@@ -17,16 +17,6 @@
  * 
 */ 
 
-//Extra Credit feature: Adding a search text box
-const searchInput = document.querySelector("#search-animals");
-let activeSearch = "";
-
-searchInput.addEventListener("input", () => {
-    activeSearch = searchInput.value;
-    updateDisplay();
-});
-
-
 
 // ------------------------------------
 // Animal Data
@@ -164,12 +154,6 @@ function updateDisplay() {
 		displayedAnimals = displayedAnimals.filter((animal) => animal.adopted);
 	}
 
-	if (activeSearch.trim()) {
-		const searchTerm = activeSearch.trim().toLowerCase();
-		displayedAnimals = displayedAnimals.filter((animal) =>
-			animal.name.toLowerCase().includes(searchTerm)
-		);
-	}
 	
 	// Sorting a copy keeps the original animals array in its original order so the array is not permanently changed,
 	// which is important for keeping the original data orde for later displays or code that is expacting the original order.
@@ -254,5 +238,39 @@ sortSelect.addEventListener("change", () => {
 	activeSort = sortSelect.value;
 	updateDisplay();
 });
+
+// Load Animals
+
+async function loadAnimals() {
+	const countParagraph = document.querySelector("#animal-count");
+	const animalList = document.querySelector("#animal-list");
+
+	countParagraph.textContent = "Loading...";
+	animalList.innerHTML = "";
+
+	try {
+		// The await function pauses the execution of the loadAnimals function until the fetch request is complete and a response is received.
+		const response = await fetch("animals.json");
+
+		// The check is needed becayuse if the fetch request fails (e.g., due to a network error or a 404 response), the response.ok property will be false, and we want to handle that case by throwing an error and displaying an error message to the user.
+		if (!response.ok) {
+			throw new Error(`HTTP error! status: ${response.status}`);
+		}
+
+		animals = await response.json();
+		updateDisplay();
+	} catch (error) {
+		console.error(error);
+		countParagraph.textContent = "";
+
+		const errorMessage = document.createElement("p");
+		errorMessage.classList.add("error-message");
+		errorMessage.textContent = "Error loading animal data. Please try again later.";
+		animalList.appendChild(errorMessage);
+	}
+}
+
+loadAnimals();
+
 
 
