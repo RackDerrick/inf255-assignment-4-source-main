@@ -1,3 +1,56 @@
+# About this project
+
+An animal adoption board that loads shelter animals from a JSON file with
+`fetch`, lets you filter, sort, and adopt/return animals, and shows each
+animal's arrival date using Day.js. Built with Vite.
+
+## How to run it
+
+After cloning the repository:
+
+```
+npm install
+npm run dev
+```
+
+Then open the `localhost` address Vite prints (e.g. http://localhost:5173/).
+
+`npm install` is needed because the `node_modules` folder is not stored in the
+repository (it's listed in `.gitignore`), so npm has to read `package.json` and
+`package-lock.json` and download Vite and Day.js before the project can run.
+
+## Dependency check
+
+`npm run build` output:
+
+```
+dist/index.html                  1.31 kB │ gzip: 0.61 kB
+dist/assets/index-CvPhU4TS.css   0.79 kB │ gzip: 0.41 kB
+dist/assets/index-CGYLGeqB.js   10.65 kB │ gzip: 4.44 kB
+```
+
+**What does Day.js do for this project?** Day.js reads each animal's
+`intakeDate` string from `animals.json` (like `"2026-08-20"`), formats it into
+a readable date such as `Aug 20, 2026`, and calculates how many days have
+passed between that date and today, so each card can say
+"Arrived Aug 20, 2026 (113 days ago)."
+
+**What is the size of the `.js` file?** The build produced one JavaScript file,
+`index-CGYLGeqB.js`, at **10.65 kB** (4.44 kB gzipped). My own code is only a
+few kilobytes, so most of that file is the Day.js library bundled in with it.
+
+**Could I have done this without Day.js? Was it worth adding?** Yes, it could
+be done with JavaScript's built-in `Date` object: `toLocaleDateString()` can
+format the date, and subtracting two dates and dividing by the number of
+milliseconds in a day gives the day count. However, I think Day.js was worth
+adding. Plain `Date` has pitfalls, such as treating `"2026-08-20"` as UTC,
+which can show the previous day in U.S. time zones, and the millisecond math
+is easy to get wrong and harder to read. Day.js does each job in one clear
+line, and it only adds a few kilobytes to the finished site.
+
+---
+
+
 # Assignment 4 — Loading Data with async and npm
 
 You will continue building the animal adoption app in this assignment, but instead of working with an array of local data, you will fetch the data from a json file. While fetching the data, your interface will display a "loading" message, and depending on the response, show the resulting list or an error message.
