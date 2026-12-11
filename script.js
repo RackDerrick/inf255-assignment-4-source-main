@@ -1,3 +1,5 @@
+import dayjs from "dayjs";
+
 "use strict";
 
 /*
@@ -16,8 +18,6 @@
  * 
  * 
 */ 
-
-
 // ------------------------------------
 // Animal Data
 // ------------------------------------
@@ -84,6 +84,12 @@ function displayAnimals(animalArray) {
 
 		const status = document.createElement("p");
 		status.textContent = animal.adopted ? "Adopted" : "Available";
+		
+		const arrivedDate = dayjs(animal.intakeDate).format("MMM D, YYYY");
+		const daysAgo = dayjs().diff(animal.intakeDate, "day");
+
+		const arrived = document.createElement("p");
+		arrived.textContent = `Arrived ${arrivedDate} (${daysAgo} days ago)`;
 
 		const button = document.createElement("button");
 		button.type = "button";
@@ -91,7 +97,7 @@ function displayAnimals(animalArray) {
 		button.addEventListener("click", () => toggleAdoption(animal.id));
 		// This is where the callback runs when the button is clicked, 
 		// and it knows what animal to change by using the animal.id that is passed to the toggleAdoption function.
-		card.append(name, species, age, status, button);
+		card.append(name, species, age, status, arrived, button);
 		animalList.appendChild(card);
 	});
 }

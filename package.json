@@ -22,5 +22,8 @@
   "homepage": "https://github.com/RackDerrick/inf255-assignment-4-source-main#readme",
   "devDependencies": {
     "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.23"
   }
 }
